@@ -208,16 +208,17 @@ const COLORS={
   teal:{tint:"#E3EEEB",bar:"#4A7C75"},blue:{tint:"#E4EDF6",bar:"#3A6FA0"},purple:{tint:"#F1E8F6",bar:"#8E5BA6"},orange:{tint:"#FBEADF",bar:"#C2703A"},
   gold:{tint:"#F4ECD6",bar:"#B79A46"},green:{tint:"#E9EFE6",bar:"#6E8A6C"},rose:{tint:"#F9E7EA",bar:"#C06B7A"},gray:{tint:"#ECEAE6",bar:"#8C837A"}
 };
-const SEC_ACCENT={clinica:"teal",primeros:"blue",herramientas:"orange",intervenciones:"purple",formacion:"green",kitinfantil:"rose"};
+const SEC_ACCENT={kitadolescente:"gold",clinica:"teal",primeros:"blue",herramientas:"orange",intervenciones:"purple",formacion:"green",kitinfantil:"rose"};
 function gridClass(sec){return {clinica:"grid-tema",primeros:"grid-pp",herramientas:"grid-tool",intervenciones:"grid-tech",formacion:"grid-book",kitinfantil:"grid-kid"}[sec]||"grid-tema"}
 function accentBar(sec){return (COLORS[SEC_ACCENT[sec]]||COLORS.teal).bar}
 const SECTIONS=[
   {id:"clinica",label:"Konulara göre materyaller",title:"Klinik",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>'},
   {id:"primeros",label:"İlk adımlar",title:"İlk adımlar",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>'},
   {id:"herramientas",label:"Seans araçları",title:"Araçlar",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h11l3 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 8h6M8 12h8M8 16h5"/></svg>'},
-  {id:"intervenciones",label:"Müdahaleler",title:"Müdahaleler",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'}
+  {id:"intervenciones",label:"Müdahaleler",title:"Müdahaleler",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'},
+  {id:"kitadolescente",label:"Ergen Kiti",title:"Ergen Kiti",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.600-6 6-6s6 2.400 6 6"/><path d="M16 5.200a3 3 0 0 1 0 5.600M18 14.500c2 .8 3 2.700 3 5.500"/></svg>'}
 ];
-const SEC_META={clinica:{label:"Konulara göre materyaller",title:"Klinik"},primeros:{label:"İlk adımlar",title:"İlk adımlar"},herramientas:{label:"Seans araçları",title:"Araçlar"},intervenciones:{label:"Müdahaleler",title:"Müdahaleler"}};
+const SEC_META={kitadolescente:{label:"Ergen Kiti",title:"Ergen Kiti"},clinica:{label:"Konulara göre materyaller",title:"Klinik"},primeros:{label:"İlk adımlar",title:"İlk adımlar"},herramientas:{label:"Seans araçları",title:"Araçlar"},intervenciones:{label:"Müdahaleler",title:"Müdahaleler"}};
 function nr(n,uno,varios,muchos){if(n===1)return "1 "+uno;if(muchos){const a=n%10,b=n%100;return n+" "+((a>=2&&a<=4&&!(b>=12&&b<=14))?varios:muchos)}return n+" "+varios}
 function liso(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ı/g,"i")}
 const CAT=window.CATALOG||{folders:[],files:[]};
@@ -236,7 +237,7 @@ function isLeaf(id){return childrenOf(id).length===0}
 function filesOf(id){return CAT.files.filter(f=>f.folder===id)}
 function countRec(id){const k=childrenOf(id);if(k.length)return k.reduce((a,c)=>a+countRec(c.id),0);return filesOf(id).length}
 function pathTo(id){const p=[];let f=getFolder(id);while(f){p.unshift(f);f=f.parent?getFolder(f.parent):null}return p}
-function sectionsWithContent(){return SECTIONS.filter(s=>topFolders(s.id).length>0)}
+function sectionsWithContent(){return SECTIONS.filter(s=>topFolders(s.id).length>0||filesOf(s.id).length>0)}
 
 let view=(sectionsWithContent()[0]||SECTIONS[0]).id, curFolder=null, searchTerm="";
 
@@ -320,10 +321,12 @@ function render(){
   document.getElementById("crumb").textContent=meta.label;
   document.getElementById("titleText").textContent=meta.title;
   let list=topFolders(view);
-  const loose=filesOf(view).slice().sort((a,b)=>(fileRank(a)-fileRank(b))||((b.createdAt||0)-(a.createdAt||0)));
+  let loose=filesOf(view).slice().sort((a,b)=>(fileRank(a)-fileRank(b))||((b.createdAt||0)-(a.createdAt||0)));
   const tf=list.reduce((a,f)=>a+countRec(f.id),0)+loose.length;
   document.getElementById("counts").textContent=`${nr(list.length,"klasör","klasör")} · ${nr(tf,"dosya","dosya")}`;
+  if(view==="kitadolescente")document.getElementById("counts").textContent=`${nr(tf,"dosya","dosya")}`;
   document.getElementById("searchInput").placeholder="Klasör ara…";
+  if(view==="kitadolescente"){document.getElementById("searchInput").placeholder="Ara…";if(searchTerm)loose=loose.filter(f=>liso(f.title).includes(liso(searchTerm)))}
   let flist=list;
   if(searchTerm){const t=liso(searchTerm);flist=list.filter(f=>liso(f.name).includes(t))}
   stage.innerHTML="";
@@ -331,9 +334,9 @@ function render(){
   else{
     if(view==="intervenciones"&&!searchTerm){const intro=document.createElement("p");intro.className="tech-intro";intro.textContent="Materyalleri görmek için bir yaklaşım veya teknik seçin.";stage.appendChild(intro)}
     if(flist.length){const g=document.createElement("div");g.className=gridClass(view);flist.forEach(f=>g.appendChild(folderCard(f)));stage.appendChild(g)}
-    if(!searchTerm&&loose.length){
+    if((!searchTerm||view==="kitadolescente")&&loose.length){
       const lbl=document.createElement("div");lbl.style.cssText="margin:30px 0 12px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B79C89";lbl.textContent="Materyaller";
-      stage.appendChild(lbl);
+      if(view!=="kitadolescente")stage.appendChild(lbl);
       const cg=document.createElement("div");cg.className="cgrid";loose.forEach(f=>cg.appendChild(fileCard(f)));stage.appendChild(cg);
     }
   }
