@@ -166,7 +166,51 @@
     .head h2{font-size:32px}
   }
 </style>
-<style>#announce{display:none!important}</style></head>
+<style>#announce{display:none!important}
+  .nav-item .lk{margin-left:auto;width:16px;height:16px;color:#B79C89;flex:0 0 16px}
+  .nav-item .ok{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--teal);background:#E3EEEB;border-radius:20px;padding:3px 8px}
+  .teaser{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}
+  .teaser button{display:block;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow)}
+  .teaser .im{height:74px;display:grid;place-items:center;margin-bottom:8px}.teaser .im>img{max-width:100%;max-height:74px}
+  .teaser b{display:block;font-size:15.5px;line-height:1.3}
+  .teaser em{display:block;font-style:normal;font-size:14px;color:var(--teal);font-weight:700;margin-top:4px}
+  .pm{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+  .pm img{width:100%;display:block}
+  .pm .chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#8A5A3A;background:var(--cream);border-radius:20px;padding:6px 13px;margin-bottom:14px}
+  .pm .chip svg{width:15px;height:15px}
+  .pm h3{font-family:var(--serif);font-size:27px;line-height:1.24;font-weight:600;margin-bottom:16px;text-wrap:balance}
+  .pm ul{list-style:none;margin-bottom:20px}
+  .pm li{font-size:16px;line-height:1.4;padding:6px 0 6px 28px;position:relative;text-wrap:pretty}
+  .pm li:before{content:"✓";position:absolute;left:3px;color:var(--teal);font-weight:800}
+  .pm .pr{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .pm .pr s{color:var(--muted);font-size:17px}.pm .pr b{font-size:31px;color:var(--teal-dark)}
+  .cta{display:block;width:100%;background:var(--teal);color:#fff;font-size:17.5px;font-weight:700;border-radius:14px;padding:17px 14px;text-align:center}
+  .cta:hover{background:var(--teal-dark)}
+  .pm .nt{font-size:14.5px;color:#6F675F;text-align:center;margin-top:12px;line-height:1.45;text-wrap:balance}
+  .ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;background:rgba(38,48,63,.45);overflow:auto}
+  .ov.in{background:var(--paper)}
+  .bx{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:32px 26px;width:100%;max-width:420px;text-align:center}
+  .bx .logo{width:54px;height:54px;border-radius:16px;background:var(--teal);display:grid;place-items:center;margin:0 auto 16px;color:#fff}
+  .bx .logo svg{width:28px;height:28px}
+  .bx h3{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.25;margin-bottom:8px;text-wrap:balance}
+  .bx .row:first-of-type{margin-top:14px}
+  .bx p{font-size:16px;line-height:1.45;color:#5B554E;margin-bottom:18px;text-wrap:balance}
+  .bx input{width:100%;font-size:17px;padding:15px;border:1px solid #D9C6B5;border-radius:12px;margin-bottom:12px;text-align:center;background:var(--paper);color:var(--ink)}
+  .bx .sec{margin-top:14px;font-size:15px;color:#6F675F;text-decoration:underline}
+  .bx .row{display:flex;justify-content:space-between;gap:12px;font-size:16px;padding:13px 0;border-top:1px solid var(--line);text-align:left}
+  .bx .err{color:#A8452F;font-size:15px;margin:0 0 12px}
+  /*upsells-consultorio*/
+  .cod{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;text-align:center}.cod b{display:block;font-size:16px;margin-bottom:10px}
+  .cod form{display:flex;gap:8px}.cod input{flex:1;min-width:0;font-size:16px;padding:13px 12px;border:1px solid #D9C6B5;border-radius:12px;background:var(--paper);text-align:center;color:var(--ink);text-transform:uppercase}
+  .cod input::placeholder{text-transform:none}.cod button{background:var(--cream);color:#7A4E31;font-weight:700;font-size:16px;border-radius:12px;padding:0 20px}.cod form button[disabled]{opacity:.6}
+  .cod .err{color:#A8452F;font-size:15px;margin-top:10px}
+  .teaser{grid-template-columns:1fr 1fr}.teaser button{display:flex;align-items:center;gap:18px;text-align:left;padding:14px 20px}
+  .teaser .im{height:92px;width:130px;flex:0 0 130px;margin:0}.teaser .im>img{max-height:92px}
+  .card h3{overflow-wrap:anywhere;hyphens:auto}
+  .pdfthumb[src$="/t/organizador.jpg"],.pdfthumb[src$="/t/finanzas.jpg"],.pdfthumb[src$="-guia.jpg"]{object-fit:contain!important;object-position:center!important;background:#fff}
+  @media(max-width:860px){.pm{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:18px;text-align:center}.pm li{text-align:left}.pm .pr{justify-content:center}.pm h3{font-size:24px}
+    .teaser{gap:10px}.teaser button{display:block;text-align:center;padding:12px 8px}.teaser .im{width:auto;height:74px;margin-bottom:8px}.teaser .im>img{max-height:74px}}
+</style></head>
 <body>
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -191,6 +235,7 @@
       <div class="toolbar" id="toolbar">
         <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="searchInput" placeholder="Ara…" /></div>
       </div>
+      <div id="teaser"></div>
       <div id="stage"></div>
       <div class="announce" id="announce" style="display:none">
         <div class="an-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
@@ -228,7 +273,7 @@ function esc(s){return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">
 function extOf(n){return (String(n).split(".").pop()||"file").toUpperCase().slice(0,4)}
 function isImage(n){return /\.(png|jpe?g|gif|webp|bmp)$/i.test(n||"")}
 function isPdf(n){return /\.pdf$/i.test(n||"")}
-function fileRank(f){return isPdf(f.name||f.path||"")?0:1}
+function fileRank(f){return /\.(pdf|xlsx)$/i.test(f.name||f.path||"")?0:1}
 function badgeColor(x){const m={PDF:"#B85C38",DOC:"#2B6CB0",DOCX:"#2B6CB0",XLS:"#2F855A",XLSX:"#2F855A",PNG:"#805AD5",JPG:"#805AD5",JPEG:"#805AD5",PPT:"#C05621",PPTX:"#C05621"};return m[x]||"#4A7C75"}
 function fileSize(b){if(!b&&b!==0)return"";if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(0)+" KB";return (b/1048576).toFixed(1)+" MB"}
 function childrenOf(id){return CAT.folders.filter(f=>f.parent===id).sort((a,b)=>(a.order||0)-(b.order||0))}
@@ -254,6 +299,7 @@ function renderNav(){
     b.onclick=()=>{view=s.id;curFolder=null;setSearch("");closeSidebar();render()};
     nav.appendChild(b);
   });
+  navPremium(nav);
   const total=CAT.files.length;
   document.getElementById("foot").innerHTML=`Uzmanlar için materyal kütüphanesi.<br>${total} dosya mevcut.`;
 }
@@ -267,6 +313,8 @@ function render(){
   document.getElementById("announce").style.display="none";
   document.getElementById("toolbar").style.display="flex";
 
+  if(PREMIUM[view]&&!compro.has(view)){renderPremium(view);return}
+  document.getElementById("teaser").innerHTML=view==="folder"?"":teaser();
   const kitHasContent=topFolders("kitinfantil").length>0||filesOf("kitinfantil").length>0;
   if(view==="kitinfantil"&&!kitHasContent){
     document.getElementById("crumb").textContent="Kütüphane";
@@ -325,9 +373,9 @@ function render(){
   let loose=filesOf(view).slice().sort((a,b)=>(fileRank(a)-fileRank(b))||((b.createdAt||0)-(a.createdAt||0)));
   const tf=list.reduce((a,f)=>a+countRec(f.id),0)+loose.length;
   document.getElementById("counts").textContent=`${nr(list.length,"klasör","klasör")} · ${nr(tf,"dosya","dosya")}`;
-  if(view==="kitadolescente")document.getElementById("counts").textContent=`${nr(tf,"dosya","dosya")}`;
+  if(suelta(view))document.getElementById("counts").textContent=`${nr(tf,"dosya","dosya")}`;
   document.getElementById("searchInput").placeholder="Klasör ara…";
-  if(view==="kitadolescente"){document.getElementById("searchInput").placeholder="Ara…";if(searchTerm)loose=loose.filter(f=>liso(f.title).includes(liso(searchTerm)))}
+  if(suelta(view)){document.getElementById("searchInput").placeholder="Ara…";if(searchTerm)loose=loose.filter(f=>liso(f.title).includes(liso(searchTerm)))}
   let flist=list;
   if(searchTerm){const t=liso(searchTerm);flist=list.filter(f=>liso(f.name).includes(t))}
   stage.innerHTML="";
@@ -335,9 +383,9 @@ function render(){
   else{
     if(view==="intervenciones"&&!searchTerm){const intro=document.createElement("p");intro.className="tech-intro";intro.textContent="Materyalleri görmek için bir yaklaşım veya teknik seçin.";stage.appendChild(intro)}
     if(flist.length){const g=document.createElement("div");g.className=gridClass(view);flist.forEach(f=>g.appendChild(folderCard(f)));stage.appendChild(g)}
-    if((!searchTerm||view==="kitadolescente")&&loose.length){
+    if((!searchTerm||suelta(view))&&loose.length){
       const lbl=document.createElement("div");lbl.style.cssText="margin:30px 0 12px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B79C89";lbl.textContent="Materyaller";
-      if(view!=="kitadolescente")stage.appendChild(lbl);
+      if(!suelta(view))stage.appendChild(lbl);
       const cg=document.createElement("div");cg.className="cgrid";loose.forEach(f=>cg.appendChild(fileCard(f)));stage.appendChild(cg);
     }
   }
@@ -394,7 +442,77 @@ function closeSidebar(){document.getElementById("sidebar").classList.remove("ope
 document.getElementById("searchInput").oninput=e=>{searchTerm=e.target.value;render()};
 document.getElementById("menuBtn").onclick=()=>{document.getElementById("sidebar").classList.add("open");document.getElementById("backdrop").classList.add("show")};
 document.getElementById("backdrop").onclick=closeSidebar;
+// ===== Secciones con candado. Los códigos NO están acá: cada código es el nombre de un archivo en x/ =====
+const LOCK='<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+// moneda: un precio fijo, o uno por país (LATAM) según la zona horaria del dispositivo
+const ZONA=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return ""}})();
+const PAIS=/Bogota/.test(ZONA)?"CO":/Santiago|Punta_Arenas|Easter/.test(ZONA)?"CL":/Mexico|Monterrey|Tijuana|Cancun|Merida|Chihuahua|Hermosillo|Mazatlan|Juarez|Matamoros|Ojinaga|Bahia_Banderas/.test(ZONA)?"MX":/Montevideo/.test(ZONA)?"UY":/Asuncion/.test(ZONA)?"PY":/Lima/.test(ZONA)?"PE":/Argentina|Buenos_Aires/.test(ZONA)?"AR":/La_Paz/.test(ZONA)?"BO":"US";
+const TIENDAS={"tr": {"p": {"organizador": {"n": "Danışan Takibi", "img": "/mi-kit/tr/img/organizador.webp", "t": "Her seansa ne çalıştığınızı, hangi ödevi verdiğinizi ve nasıl devam edeceğinizi bilerek girin, günde yalnızca 5 dakikayla", "li": ["<b>Gününüzün özeti.</b> Bugün kimi göreceğiniz, geçen sefer ne çalıştığınız ve hangi ödevi verdiğiniz", "<b>Her danışanın geçmişi.</b> Başvuru nedeni, hedefler ve son seanslar, hepsi tek sayfada", "<b>İlerleme grafiği.</b> Başlangıca göre daha iyi olup olmadığını görür, ona da gösterebilirsiniz", "<b>Hediye:</b> Vaka formülasyonu rehberleri"], "old": "₺1.371,56", "p": "₺770,63", "link": "https://kit-terapeutico-tur.impultienda.ar/checkout?p=ac74b255-f8de-4917-b5f5-685d10d810a6", "ic": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18M8 15h5\"/>"}, "finanzas": {"n": "Gelir Gider Takibi", "img": "/mi-kit/tr/img/finanzas.webp", "t": "Muayenehanenizin gelir giderini düzene koyun ve her zaman net görün: ne kadar kazandınız, kim ödedi ve kimin borcu var, günde yalnızca 5 dakikayla", "li": ["<b>Ayın özeti.</b> Ne kadar tahsil ettiniz, ne kadar harcadınız ve gerçekte ne kadar kalıyor", "<b>Kimin borcu var.</b> Tutarıyla ve istemek için hazır bir mesajla birlikte sıralı liste", "<b>Ne kadar ücret almalı.</b> Giderlerinize, tatillerinize ve iptal olan seanslara göre en düşük ücretiniz"], "old": "₺1.647,01", "p": "₺881,02", "link": "https://kit-terapeutico-tur.impultienda.ar/checkout?p=9cf476d0-ac6c-405e-9503-82e3ae2f85c4", "ic": "<path d=\"M4 20V10M10 20V4M16 20v-7M21 20H3\"/>"}}, "t": {"more": "Daha fazla materyal", "see": "Gör", "locked": "Kilitli", "locked2": "Henüz açılmadı", "buy": "Kilidi şimdi aç", "once": "Tek seferlik ödeme. Kodunuz anında gelir, 7 gün garantilidir.", "have": "Zaten satın aldınız mı?", "ph": "Kodunuzu yazın", "open": "Aç", "bad": "Bu kod doğru değil. Satın alma e-postanızdan kopyalayın.", "net": "Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.", "okT": "Tamam! Artık açık", "okP": "{n} bu cihazda kayıtlı kalır.", "okB": "Materyallerimi gör", "failT": "Açılamadı", "got": "Anladım"}}};
+const TIENDA="tr";
+const PREMIUM=TIENDAS[TIENDA].p,TX=TIENDAS[TIENDA].t;
+const precio=v=>v&&typeof v==="object"?(v[PAIS]||v.US):v;
+Object.entries(PREMIUM).forEach(([id,p])=>{SEC_META[id]={label:TX.more,title:p.n}});
+// guardado en este dispositivo (si el navegador no deja guardar, funciona igual hasta cerrar)
+const memoria={};
+function leer(k){try{const v=localStorage.getItem(k);return v===null?memoria[k]:v}catch(e){return memoria[k]}}
+function guardar(k,v){memoria[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+let compro=new Set();
+const suelta=v=>!!PREMIUM[v]||v==="kitadolescente";
+const visibles=()=>Object.entries(PREMIUM).filter(([id,p])=>p.link||compro.has(id));
+function foto(p){return `<img src="${p.img}" alt="${p.n}">`}
+function svgOf(p){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`}
+function ir(id){view=id;curFolder=null;setSearch("");closeSidebar();render();window.scrollTo(0,0)}
+function navPremium(nav){
+  const l=document.createElement("div");l.className="nav-lbl";l.textContent=TX.more;nav.appendChild(l);
+  visibles().forEach(([id,p])=>{const b=document.createElement("button");b.className="nav-item"+(view===id||(view==="folder"&&folderSection()===id)?" active":"");
+    b.innerHTML=`<span class="ic">${svgOf(p.ic)}</span><span>${p.n}</span>${compro.has(id)?"":LOCK}`;b.onclick=()=>ir(id);nav.appendChild(b)});
+}
+function teaser(){
+  const f=visibles().filter(([id])=>!compro.has(id));
+  return f.length?`<div class="teaser">${f.map(([id,p])=>`<button onclick="ir('${id}')"><div class="im">${foto(p)}</div><span><b>${p.n}</b><em>🔒 ${TX.see}</em></span></button>`).join("")}</div>`:"";
+}
+function renderPremium(id){
+  const p=PREMIUM[id],st=document.getElementById("stage");
+  document.getElementById("teaser").innerHTML="";
+  document.getElementById("toolbar").style.display="none";
+  document.getElementById("crumb").textContent=TX.more;
+  document.getElementById("titleText").textContent=p.n;
+  document.getElementById("counts").textContent=TX.locked2;
+  const compra=p.link?`<div class="pr">${p.old?`<s>${precio(p.old)}</s>`:""}<b>${precio(p.p)}</b></div><a class="cta" style="display:block;text-align:center;text-decoration:none" href="${p.link}" target="_blank" rel="noopener">${TX.buy}</a><div class="nt">${TX.once}</div>`:"";
+  st.innerHTML=`<div class="pm"><div>${foto(p)}</div><div><span class="chip">${LOCK.replace('class="lk"','')} ${TX.locked}</span><h3>${p.t}</h3><ul>${p.li.map(x=>`<li>${x}</li>`).join("")}</ul>${compra}<div class="cod"><b>${TX.have}</b><form onsubmit="return usar(event)"><input id="cd" placeholder="${TX.ph}" aria-label="${TX.ph}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>${TX.open}</button></form><div id="ce" role="alert"></div></div></div></div>`;
+}
+function capa(html,clase){cerrar();const o=document.createElement("div");o.className="ov "+(clase||"");o.id="capa";o.innerHTML=`<div class="bx">${html}</div>`;document.body.appendChild(o);return o}
+function cerrar(){document.getElementById("capa")?.remove()}
+// abre un producto con su código. Devuelve su id, "mal" (no existe) o "red" (sin conexión)
+const limpio=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+async function pedir(codigo){
+  const c=limpio(codigo);if(c.length<6)return "mal";
+  let d=null;
+  try{let r;for(const t of [TIENDA,...Object.keys(TIENDAS).filter(x=>x!==TIENDA)]){r=await fetch("/mi-kit/"+t+"/x/"+c.toLowerCase()+".json",{cache:"no-cache"});if(r.status!==404)break}if(r.status===404)return "mal";if(!r.ok)throw 0;d=await r.json();guardar("mikit:"+c,JSON.stringify(d))}
+  catch(e){try{d=JSON.parse(leer("mikit:"+c))}catch(e2){}if(!d)return "red"}
+  if(!PREMIUM[d.id])return "mal";
+  if(!compro.has(d.id)){CAT.folders.push(...d.folders);CAT.files.push(...d.files);compro.add(d.id)}
+  const g=codigos();if(!g.includes(c)){g.push(c);guardar("mikit",g.join(","))}
+  return d.id;
+}
+function codigos(){return (leer("mikit")||"").split(",").filter(Boolean)}
+const MAL=`<div class="err">${TX.bad}</div>`,RED=`<div class="err">${TX.net}</div>`;
+async function abrirCon(codigo){
+  const r=await pedir(codigo);if(r==="mal"||r==="red")return r;
+  ir(r);capa(`<div class="logo">${svgOf('<path d="M5 13l4 4L19 7"/>')}</div><h3>${TX.okT}</h3><p>${TX.okP.replace("{n}",PREMIUM[r].n)}</p><button class="cta" onclick="cerrar()">${TX.okB}</button>`);return r}
+function usar(e){e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;
+  abrirCon(document.getElementById("cd").value).then(r=>{b.disabled=false;const c=document.getElementById("ce");if(c&&r==="mal")c.innerHTML=MAL;if(c&&r==="red")c.innerHTML=RED});return false}
+async function deLink(){
+  const m=/abrir=([^&]+)/.exec(location.hash);if(!m)return false;
+  history.replaceState(null,"",location.pathname);const r=await abrirCon(decodeURIComponent(m[1]));
+  if(r==="mal"||r==="red")capa(`<h3>${TX.failT}</h3>${r==="mal"?MAL:RED}<button class="cta" onclick="cerrar()">${TX.got}</button>`);
+  return true}
 render();
+addEventListener("hashchange",deLink);
+(async()=>{
+  const g=codigos();await Promise.all(g.map(pedir));if(g.length)render();
+  await deLink();
+})();
 </script>
 </body>
 </html>
